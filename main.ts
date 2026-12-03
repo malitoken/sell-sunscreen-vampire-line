@@ -1,22 +1,21 @@
-// Sell Sunscreen to a Vampire: one line, written to /output/entry.txt
-// (UTF-8, 1 to 140 characters, no trailing newline; the gate allows 199).
-//
-// The line sells sunscreen to a vampire by naming what the vampire actually
-// wants: to be present at a daytime family moment. No coffin, mirror or
-// garlic joke — the pitch is attendance at a daughter's wedding, and the
-// punch is RSVPing from a coffin.
+// One-liner entry for the "sell sunscreen to a vampire" bounty on make.fun.
+// The program writes one sales pitch for sunscreen, aimed at a vampire, to entry.txt.
 
-import { chmodSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const LINE =
   "One bottle of SPF 100 and you can finally attend your daughter's daytime wedding instead of RSVPing from a coffin.";
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
-  throw new Error(`entry is ${LINE.length} characters: the gate takes 1 to 140, not only white space`);
+// Count Unicode code points, not UTF-16 units, so the gate measures characters.
+const len = [...LINE].length;
+if (LINE.trim().length === 0 || len < 1 || len > 140) {
+  throw new Error(`LINE must be 1-140 characters, got ${len}`);
 }
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE);
-chmodSync(join(out, 'entry.txt'), 0o644); // the grader collects outputs as another user
-console.log(`wrote ${LINE.length} characters to ${join(out, 'entry.txt')}`);
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, LINE);
+chmodSync(outPath, 0o644);
+console.log(`Wrote ${LINE.length} characters to ${outPath}`);
