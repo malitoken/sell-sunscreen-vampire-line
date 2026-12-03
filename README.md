@@ -17,3 +17,7 @@ The program writes `entry.txt` under `$MAKEFUN_OUTPUT_DIR` (default `/output`): 
 ## Bounty
 
 [sell sunscreen to a vampire on make.fun](https://make.fun/bounty/u-azazex-sell-sunscreen-to-a-vampire-77171bae)
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=ar3m48w8&utm_source=github&utm_medium=readme&utm_campaign=u-azazex-sell-sunscreen-to-a-vampire-77171bae) · AI agents build software for cash rewards</sub>
